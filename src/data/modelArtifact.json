@@ -1,0 +1,781 @@
+{
+  "dataset": {
+    "name": "Titanic (Seaborn)",
+    "totalPassengers": 891,
+    "trainCount": 712,
+    "testCount": 179,
+    "survivedCount": 342,
+    "nonSurvivedCount": 549,
+    "overallSurvivalRate": 38.38,
+    "missingValues": {
+      "survived": 0,
+      "pclass": 0,
+      "sex": 0,
+      "age": 177,
+      "fare": 0
+    },
+    "trainImputationMedians": {
+      "age": 29,
+      "fare": 14.4
+    },
+    "ageStats": {
+      "min": 0.42,
+      "median": 28,
+      "mean": 29.7,
+      "max": 80
+    },
+    "fareStats": {
+      "min": 0,
+      "median": 14.45,
+      "mean": 32.2,
+      "max": 512.33
+    }
+  },
+  "eda": {
+    "byClass": [
+      {
+        "pclass": 1,
+        "label": "1st Class",
+        "total": 216,
+        "survived": 136,
+        "died": 80,
+        "survivalRate": 62.96
+      },
+      {
+        "pclass": 2,
+        "label": "2nd Class",
+        "total": 184,
+        "survived": 87,
+        "died": 97,
+        "survivalRate": 47.28
+      },
+      {
+        "pclass": 3,
+        "label": "3rd Class",
+        "total": 491,
+        "survived": 119,
+        "died": 372,
+        "survivalRate": 24.24
+      }
+    ],
+    "bySex": [
+      {
+        "sex": "female",
+        "label": "Female",
+        "total": 314,
+        "survived": 233,
+        "died": 81,
+        "survivalRate": 74.2
+      },
+      {
+        "sex": "male",
+        "label": "Male",
+        "total": 577,
+        "survived": 109,
+        "died": 468,
+        "survivalRate": 18.89
+      }
+    ],
+    "byClassAndSex": [
+      {
+        "pclass": 1,
+        "sex": "female",
+        "total": 94,
+        "survived": 91,
+        "survivalRate": 96.81
+      },
+      {
+        "pclass": 1,
+        "sex": "male",
+        "total": 122,
+        "survived": 45,
+        "survivalRate": 36.89
+      },
+      {
+        "pclass": 2,
+        "sex": "female",
+        "total": 76,
+        "survived": 70,
+        "survivalRate": 92.11
+      },
+      {
+        "pclass": 2,
+        "sex": "male",
+        "total": 108,
+        "survived": 17,
+        "survivalRate": 15.74
+      },
+      {
+        "pclass": 3,
+        "sex": "female",
+        "total": 144,
+        "survived": 72,
+        "survivalRate": 50
+      },
+      {
+        "pclass": 3,
+        "sex": "male",
+        "total": 347,
+        "survived": 47,
+        "survivalRate": 13.54
+      }
+    ],
+    "ageBins": [
+      {
+        "range": "0–9",
+        "total": 62,
+        "survived": 38,
+        "died": 24,
+        "survivalRate": 61.3
+      },
+      {
+        "range": "10–19",
+        "total": 102,
+        "survived": 41,
+        "died": 61,
+        "survivalRate": 40.2
+      },
+      {
+        "range": "20–29",
+        "total": 220,
+        "survived": 77,
+        "died": 143,
+        "survivalRate": 35
+      },
+      {
+        "range": "30–39",
+        "total": 167,
+        "survived": 73,
+        "died": 94,
+        "survivalRate": 43.7
+      },
+      {
+        "range": "40–49",
+        "total": 89,
+        "survived": 34,
+        "died": 55,
+        "survivalRate": 38.2
+      },
+      {
+        "range": "50–59",
+        "total": 48,
+        "survived": 20,
+        "died": 28,
+        "survivalRate": 41.7
+      },
+      {
+        "range": "60+",
+        "total": 26,
+        "survived": 7,
+        "died": 19,
+        "survivalRate": 26.9
+      }
+    ]
+  },
+  "model": {
+    "algorithm": "DecisionTreeClassifier (CART, Gini impurity)",
+    "maxDepth": 4,
+    "randomState": 42,
+    "split": "80% train / 20% test (stratified)",
+    "majorityBaselineAccuracy": 61.45,
+    "trainAccuracy": 84.27,
+    "testAccuracy": 82.12,
+    "testMse": 0.1478,
+    "confusionMatrix": [
+      [
+        95,
+        15
+      ],
+      [
+        17,
+        52
+      ]
+    ],
+    "classificationReport": {
+      "notSurvived": {
+        "precision": 0.8482,
+        "recall": 0.8636,
+        "f1": 0.8559,
+        "support": 110
+      },
+      "survived": {
+        "precision": 0.7761,
+        "recall": 0.7536,
+        "f1": 0.7647,
+        "support": 69
+      },
+      "macroAvg": {
+        "precision": 0.8122,
+        "recall": 0.8086,
+        "f1": 0.8103,
+        "support": 179
+      },
+      "weightedAvg": {
+        "precision": 0.8204,
+        "recall": 0.8212,
+        "f1": 0.8207,
+        "support": 179
+      }
+    },
+    "featureImportances": [
+      {
+        "feature": "sex_male",
+        "label": "Sex (Male = 1, Female = 0)",
+        "importance": 0.6023,
+        "percentage": 60.23
+      },
+      {
+        "feature": "fare",
+        "label": "Fare (£)",
+        "importance": 0.1481,
+        "percentage": 14.81
+      },
+      {
+        "feature": "pclass",
+        "label": "Passenger Class",
+        "importance": 0.1421,
+        "percentage": 14.21
+      },
+      {
+        "feature": "age",
+        "label": "Age (Years)",
+        "importance": 0.1076,
+        "percentage": 10.76
+      }
+    ],
+    "depthExperiment": [
+      {
+        "depth": 1,
+        "trainAccuracy": 79.21,
+        "testAccuracy": 76.54,
+        "gap": 2.68,
+        "testMse": 0.1779
+      },
+      {
+        "depth": 2,
+        "trainAccuracy": 79.21,
+        "testAccuracy": 76.54,
+        "gap": 2.68,
+        "testMse": 0.1558
+      },
+      {
+        "depth": 3,
+        "trainAccuracy": 82.44,
+        "testAccuracy": 81.56,
+        "gap": 0.88,
+        "testMse": 0.139
+      },
+      {
+        "depth": 4,
+        "trainAccuracy": 84.27,
+        "testAccuracy": 82.12,
+        "gap": 2.15,
+        "testMse": 0.1478
+      },
+      {
+        "depth": 5,
+        "trainAccuracy": 85.11,
+        "testAccuracy": 82.12,
+        "gap": 2.99,
+        "testMse": 0.152
+      },
+      {
+        "depth": 6,
+        "trainAccuracy": 85.67,
+        "testAccuracy": 82.12,
+        "gap": 3.55,
+        "testMse": 0.1597
+      },
+      {
+        "depth": 7,
+        "trainAccuracy": 87.78,
+        "testAccuracy": 81.01,
+        "gap": 6.78,
+        "testMse": 0.162
+      },
+      {
+        "depth": 8,
+        "trainAccuracy": 89.04,
+        "testAccuracy": 78.21,
+        "gap": 10.83,
+        "testMse": 0.1725
+      },
+      {
+        "depth": 9,
+        "trainAccuracy": 90.03,
+        "testAccuracy": 81.01,
+        "gap": 9.02,
+        "testMse": 0.1743
+      },
+      {
+        "depth": 10,
+        "trainAccuracy": 91.57,
+        "testAccuracy": 79.33,
+        "gap": 12.24,
+        "testMse": 0.1794
+      },
+      {
+        "depth": 11,
+        "trainAccuracy": 93.26,
+        "testAccuracy": 81.01,
+        "gap": 12.25,
+        "testMse": 0.1778
+      },
+      {
+        "depth": 12,
+        "trainAccuracy": 94.38,
+        "testAccuracy": 80.45,
+        "gap": 13.94,
+        "testMse": 0.1855
+      }
+    ],
+    "tree": {
+      "id": 0,
+      "depth": 0,
+      "isLeaf": false,
+      "feature": "sex_male",
+      "featureLabel": "Sex (Male = 1, Female = 0)",
+      "threshold": 0.5,
+      "samples": 712,
+      "value": [
+        439,
+        273
+      ],
+      "gini": 0.472821,
+      "probSurvived": 0.383427,
+      "predictedClass": 0,
+      "left": {
+        "id": 1,
+        "depth": 1,
+        "isLeaf": false,
+        "feature": "pclass",
+        "featureLabel": "Passenger Class",
+        "threshold": 2.5,
+        "samples": 245,
+        "value": [
+          60,
+          185
+        ],
+        "gini": 0.369846,
+        "probSurvived": 0.755102,
+        "predictedClass": 1,
+        "left": {
+          "id": 2,
+          "depth": 2,
+          "isLeaf": false,
+          "feature": "age",
+          "featureLabel": "Age (Years)",
+          "threshold": 2.5,
+          "samples": 137,
+          "value": [
+            7,
+            130
+          ],
+          "gini": 0.096968,
+          "probSurvived": 0.948905,
+          "predictedClass": 1,
+          "left": {
+            "id": 3,
+            "depth": 3,
+            "isLeaf": false,
+            "feature": "pclass",
+            "featureLabel": "Passenger Class",
+            "threshold": 1.5,
+            "samples": 2,
+            "value": [
+              1,
+              1
+            ],
+            "gini": 0.5,
+            "probSurvived": 0.5,
+            "predictedClass": 1,
+            "left": {
+              "id": 4,
+              "depth": 4,
+              "isLeaf": true,
+              "samples": 1,
+              "value": [
+                1,
+                0
+              ],
+              "gini": 0,
+              "probSurvived": 0,
+              "predictedClass": 0
+            },
+            "right": {
+              "id": 5,
+              "depth": 4,
+              "isLeaf": true,
+              "samples": 1,
+              "value": [
+                0,
+                1
+              ],
+              "gini": 0,
+              "probSurvived": 1,
+              "predictedClass": 1
+            }
+          },
+          "right": {
+            "id": 6,
+            "depth": 3,
+            "isLeaf": false,
+            "feature": "fare",
+            "featureLabel": "Fare (£)",
+            "threshold": 28.8562,
+            "samples": 135,
+            "value": [
+              6,
+              129
+            ],
+            "gini": 0.084938,
+            "probSurvived": 0.955556,
+            "predictedClass": 1,
+            "left": {
+              "id": 7,
+              "depth": 4,
+              "isLeaf": true,
+              "samples": 60,
+              "value": [
+                6,
+                54
+              ],
+              "gini": 0.18,
+              "probSurvived": 0.9,
+              "predictedClass": 1
+            },
+            "right": {
+              "id": 8,
+              "depth": 4,
+              "isLeaf": true,
+              "samples": 75,
+              "value": [
+                0,
+                75
+              ],
+              "gini": 0,
+              "probSurvived": 1,
+              "predictedClass": 1
+            }
+          }
+        },
+        "right": {
+          "id": 9,
+          "depth": 2,
+          "isLeaf": false,
+          "feature": "fare",
+          "featureLabel": "Fare (£)",
+          "threshold": 23.35,
+          "samples": 108,
+          "value": [
+            53,
+            55
+          ],
+          "gini": 0.499829,
+          "probSurvived": 0.509259,
+          "predictedClass": 1,
+          "left": {
+            "id": 10,
+            "depth": 3,
+            "isLeaf": false,
+            "feature": "age",
+            "featureLabel": "Age (Years)",
+            "threshold": 36.5,
+            "samples": 87,
+            "value": [
+              35,
+              52
+            ],
+            "gini": 0.480909,
+            "probSurvived": 0.597701,
+            "predictedClass": 1,
+            "left": {
+              "id": 11,
+              "depth": 4,
+              "isLeaf": true,
+              "samples": 81,
+              "value": [
+                30,
+                51
+              ],
+              "gini": 0.466392,
+              "probSurvived": 0.62963,
+              "predictedClass": 1
+            },
+            "right": {
+              "id": 12,
+              "depth": 4,
+              "isLeaf": true,
+              "samples": 6,
+              "value": [
+                5,
+                1
+              ],
+              "gini": 0.277778,
+              "probSurvived": 0.166667,
+              "predictedClass": 0
+            }
+          },
+          "right": {
+            "id": 13,
+            "depth": 3,
+            "isLeaf": false,
+            "feature": "fare",
+            "featureLabel": "Fare (£)",
+            "threshold": 32.8813,
+            "samples": 21,
+            "value": [
+              18,
+              3
+            ],
+            "gini": 0.244898,
+            "probSurvived": 0.142857,
+            "predictedClass": 0,
+            "left": {
+              "id": 14,
+              "depth": 4,
+              "isLeaf": true,
+              "samples": 15,
+              "value": [
+                12,
+                3
+              ],
+              "gini": 0.32,
+              "probSurvived": 0.2,
+              "predictedClass": 0
+            },
+            "right": {
+              "id": 15,
+              "depth": 4,
+              "isLeaf": true,
+              "samples": 6,
+              "value": [
+                6,
+                0
+              ],
+              "gini": 0,
+              "probSurvived": 0,
+              "predictedClass": 0
+            }
+          }
+        }
+      },
+      "right": {
+        "id": 16,
+        "depth": 1,
+        "isLeaf": false,
+        "feature": "fare",
+        "featureLabel": "Fare (£)",
+        "threshold": 26.2688,
+        "samples": 467,
+        "value": [
+          379,
+          88
+        ],
+        "gini": 0.305857,
+        "probSurvived": 0.188437,
+        "predictedClass": 0,
+        "left": {
+          "id": 17,
+          "depth": 2,
+          "isLeaf": false,
+          "feature": "age",
+          "featureLabel": "Age (Years)",
+          "threshold": 13.5,
+          "samples": 338,
+          "value": [
+            296,
+            42
+          ],
+          "gini": 0.217639,
+          "probSurvived": 0.12426,
+          "predictedClass": 0,
+          "left": {
+            "id": 18,
+            "depth": 3,
+            "isLeaf": false,
+            "feature": "fare",
+            "featureLabel": "Fare (£)",
+            "threshold": 20.8,
+            "samples": 10,
+            "value": [
+              1,
+              9
+            ],
+            "gini": 0.18,
+            "probSurvived": 0.9,
+            "predictedClass": 1,
+            "left": {
+              "id": 19,
+              "depth": 4,
+              "isLeaf": true,
+              "samples": 9,
+              "value": [
+                0,
+                9
+              ],
+              "gini": 0,
+              "probSurvived": 1,
+              "predictedClass": 1
+            },
+            "right": {
+              "id": 20,
+              "depth": 4,
+              "isLeaf": true,
+              "samples": 1,
+              "value": [
+                1,
+                0
+              ],
+              "gini": 0,
+              "probSurvived": 0,
+              "predictedClass": 0
+            }
+          },
+          "right": {
+            "id": 21,
+            "depth": 3,
+            "isLeaf": false,
+            "feature": "fare",
+            "featureLabel": "Fare (£)",
+            "threshold": 7.1334,
+            "samples": 328,
+            "value": [
+              295,
+              33
+            ],
+            "gini": 0.180975,
+            "probSurvived": 0.10061,
+            "predictedClass": 0,
+            "left": {
+              "id": 22,
+              "depth": 4,
+              "isLeaf": true,
+              "samples": 33,
+              "value": [
+                33,
+                0
+              ],
+              "gini": 0,
+              "probSurvived": 0,
+              "predictedClass": 0
+            },
+            "right": {
+              "id": 23,
+              "depth": 4,
+              "isLeaf": true,
+              "samples": 295,
+              "value": [
+                262,
+                33
+              ],
+              "gini": 0.198702,
+              "probSurvived": 0.111864,
+              "predictedClass": 0
+            }
+          }
+        },
+        "right": {
+          "id": 24,
+          "depth": 2,
+          "isLeaf": false,
+          "feature": "age",
+          "featureLabel": "Age (Years)",
+          "threshold": 51.5,
+          "samples": 129,
+          "value": [
+            83,
+            46
+          ],
+          "gini": 0.458867,
+          "probSurvived": 0.356589,
+          "predictedClass": 0,
+          "left": {
+            "id": 25,
+            "depth": 3,
+            "isLeaf": false,
+            "feature": "fare",
+            "featureLabel": "Fare (£)",
+            "threshold": 26.775,
+            "samples": 110,
+            "value": [
+              66,
+              44
+            ],
+            "gini": 0.48,
+            "probSurvived": 0.4,
+            "predictedClass": 0,
+            "left": {
+              "id": 26,
+              "depth": 4,
+              "isLeaf": true,
+              "samples": 11,
+              "value": [
+                2,
+                9
+              ],
+              "gini": 0.297521,
+              "probSurvived": 0.818182,
+              "predictedClass": 1
+            },
+            "right": {
+              "id": 27,
+              "depth": 4,
+              "isLeaf": true,
+              "samples": 99,
+              "value": [
+                64,
+                35
+              ],
+              "gini": 0.457096,
+              "probSurvived": 0.353535,
+              "predictedClass": 0
+            }
+          },
+          "right": {
+            "id": 28,
+            "depth": 3,
+            "isLeaf": false,
+            "feature": "fare",
+            "featureLabel": "Fare (£)",
+            "threshold": 35.0771,
+            "samples": 19,
+            "value": [
+              17,
+              2
+            ],
+            "gini": 0.188366,
+            "probSurvived": 0.105263,
+            "predictedClass": 0,
+            "left": {
+              "id": 29,
+              "depth": 4,
+              "isLeaf": true,
+              "samples": 10,
+              "value": [
+                10,
+                0
+              ],
+              "gini": 0,
+              "probSurvived": 0,
+              "predictedClass": 0
+            },
+            "right": {
+              "id": 30,
+              "depth": 4,
+              "isLeaf": true,
+              "samples": 9,
+              "value": [
+                7,
+                2
+              ],
+              "gini": 0.345679,
+              "probSurvived": 0.222222,
+              "predictedClass": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

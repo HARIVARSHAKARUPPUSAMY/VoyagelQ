@@ -1,0 +1,6 @@
+{
+  "name": "VoyageIQ",
+  "description": "Explainable passenger survival prediction system using a depth-tuned Decision Tree Classifier on the Titanic dataset.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
